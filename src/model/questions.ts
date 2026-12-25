@@ -121,7 +121,7 @@ export const SECTIONS: Section[] = [
     id: 'data',
     title: 'What information you handle',
     nav: 'Information',
-    intro: 'Tick everything that applies. Each one adds the sections your policies need for it.',
+    intro: 'Check everything that applies. Each one adds the sections your policies need for it.',
     fields: [
       { key: 'handlesPersonal', label: 'Personal details of customers or staff', type: 'check' },
       { key: 'handlesHealth', label: 'Health or medical information', type: 'check' },
