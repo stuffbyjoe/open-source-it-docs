@@ -6,6 +6,7 @@ import { Workspace } from './components/Workspace';
 import { HowItWorks } from './components/HowItWorks';
 import { SecurityInfo } from './components/SecurityInfo';
 import { PrivacyInfo } from './components/PrivacyInfo';
+import { EnglishDocsNotice } from './components/EnglishDocsNotice';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { Readability } from './components/Readability';
 import { readProgressFile } from './lib/progressFile';
@@ -142,6 +143,8 @@ export default function App() {
           )}
         </nav>
       </header>
+
+      <EnglishDocsNotice />
 
       {started && !intro && (
         <p className="banner" role="note">

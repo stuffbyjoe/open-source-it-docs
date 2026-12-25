@@ -166,6 +166,22 @@ header.site nav {
   color: var(--ink-soft);
 }
 
+/* Shown while the site is in another language: the documents are not. */
+.docslang {
+  padding: 0.9rem clamp(1rem, 4vw, 3rem);
+  background: var(--sheet);
+  border-top: 4px solid var(--blue);
+  border-bottom: 1px solid var(--rule-strong);
+  color: var(--ink);
+}
+.docslang p {
+  max-width: 75ch;
+}
+.docslang__main {
+  font-size: var(--step-1);
+  font-weight: 800;
+}
+
 .loading {
   padding: 4rem clamp(1rem, 4vw, 3rem);
 }

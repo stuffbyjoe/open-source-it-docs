@@ -42,7 +42,7 @@ export function PolicyPanel({ ws, lastIssued, earlierCount, busy, progress, erro
     <div className="panel">
       <h2>{ui('Your policy set')}</h2>
       <p className="help">{ui('The core set every business should have, in Word and PDF.')}</p>
-      {lang !== 'en' && <p className="help">{ui('The documents are in English.')}</p>}
+      {lang !== 'en' && <p className="warn">{ui('The documents are in English.')}</p>}
 
       <details className="doclist limits">
         <summary>{ui('What this set won’t do for you')}</summary>
