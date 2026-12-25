@@ -20,7 +20,7 @@
     "@fontsource/opendyslexic": "^5.3.1",
     "@fontsource/schibsted-grotesk": "^5.3.1",
     "@netlify/blobs": "^11.1.15",
-    "docx": "^9.16.2",
+    "docx": "^9.19.0",
     "jszip": "^3.10.2",
     "pdfmake": "^0.3.16",
     "react": "^19.3.1",
@@ -32,10 +32,10 @@
     "@types/pdfmake": "^0.3.6",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.3"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
   },
   "description": "Free, open-source IT policy generator for small businesses.",
   "homepage": "https://opensourceitdocs.com",
