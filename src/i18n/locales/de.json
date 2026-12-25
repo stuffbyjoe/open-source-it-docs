@@ -16,6 +16,7 @@
  "Locked-down pages": "Seiten mit strengen Sicherheitsregeln",
  "Most recent work you could afford to lose": "Wie viel aktuelle Arbeit könnten Sie verkraften zu verlieren?",
  "New starters complete training within": "Neue Mitarbeiter schließen die Schulung ab innerhalb von",
+ "Only this website is in the language you chose ({0}). Please type your answers in English too, because they appear in the documents exactly as you write them.": "Nur diese Website ist in der von Ihnen gewählten Sprache ({0}). Bitte geben Sie auch Ihre Antworten auf Englisch ein, denn sie erscheinen in den Dokumenten genau so, wie Sie sie schreiben.",
  "Phones for email and chat only": "Nur Smartphones, für E-Mail und Chat",
  "Reading": "Lesen",
  "Records": "Aufzeichnungen",
@@ -29,6 +30,7 @@
  "Stop animations": "Animationen anhalten",
  "Suggested": "Vorgeschlagen",
  "Want to see the result first? <a>Download an example set</a>: the General IT policies for a made-up dental practice, in Word and PDF (a zip of about 0.8 MB).": "Möchten Sie zuerst das Ergebnis sehen? <a>Laden Sie ein Beispielpaket herunter (auf Englisch)</a>: die allgemeinen IT-Richtlinien für eine fiktive Zahnarztpraxis, als Word und PDF (eine ZIP-Datei von ca. 0,8 MB).",
+ "Your policy documents will be in English.": "Ihre Richtliniendokumente werden auf Englisch erstellt.",
  "minutes": "Minuten",
  "{0} documents in this set": "{0} Dokumente in diesem Paket",
  "{0} question to check": "{0} Frage zu prüfen"
