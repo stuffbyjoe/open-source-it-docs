@@ -9,6 +9,7 @@
     "build": "tsc -p . && node scripts/translate.mjs && vite build && vite build --ssr src/prerender.tsx --outDir .ssr --emptyOutDir && node scripts/prerender.mjs",
     "preview": "vite preview",
     "translate": "node scripts/translate.mjs",
+    "import-languages": "node scripts/import-languages.mjs",
     "test:i18n": "tsx scripts/check-i18n.ts && node scripts/check-translate.mjs",
     "test:generate": "tsx scripts/check-refs.ts && tsx scripts/generate.ts",
     "test:progress": "tsx scripts/check-progress.ts",
