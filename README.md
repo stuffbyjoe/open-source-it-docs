@@ -100,7 +100,7 @@ Search engines are asked not to list the copy. Yearly reminders are off there, b
 
 ### Languages
 
-English is the source. The site can be shown in other languages; the policies are in English only. `scripts/translate.mjs` sends the site's own wording to DeepL while the live site or the `staging` branch is being built, and saves the result with the site. What people type never goes to DeepL.
+English is the source. The site can be shown in other languages; the policies are in English only. `scripts/translate.mjs` sends the site's own wording to DeepL while the live site or the `staging` branch is being built, and saves the result with the site. What people type never goes to DeepL. While another language is chosen, a notice at the top of every page says the documents will be in English (`src/components/EnglishDocsNotice.tsx`).
 
 - **Choosing languages.** Edit `src/i18n/languages.json`. `on` shows a language to everyone, `preview` translates it but shows it only to people who open the site with `/?languages=preview`, and `off` skips it. A `from` date holds a language back until the first production build on or after that day. `/?languages=live` ends the preview.
 - **Cost.** A new language takes roughly 22,000 characters, and DeepL's free plan allows 500,000 a month. The `from` dates add two or three languages a month, just after the allowance resets on the 6th, in order of native speakers in the EU and US. Later builds reuse what the live site and staging have published and send only new or changed sentences, so going live does not pay for staging's translations again. Other branches and deploy previews never call DeepL. Don't put a password on staging: the build could not read its translations.
