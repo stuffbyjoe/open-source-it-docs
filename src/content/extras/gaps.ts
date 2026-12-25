@@ -46,7 +46,7 @@ export function gapItems(c: Ctx): Item[] {
   if (!a.approver.trim())
     items.push({ action: 'Name the person who approves these policies.', why: 'Auditors look for management approval.', ref: 'POL-01', flagged: true });
   if (a.byod === 'yes')
-    items.push({ action: 'Enrol personal devices in device management or app protection before they access company data.', why: 'You allow personal devices. Most certifications treat them as in scope.', ref: 'POL-04', flagged: true });
+    items.push({ action: 'Enroll personal devices in device management or app protection before they access company data.', why: 'You allow personal devices. Most certifications treat them as in scope.', ref: 'POL-04', flagged: true });
   if (a.itSupport === 'msp')
     items.push({ action: t`Check your contract with ${c.itParty} covers security duties, breach notification and admin access with MFA.`, why: 'Your IT provider holds the keys to every system.', ref: 'POL-11', flagged: true });
 
@@ -55,7 +55,7 @@ export function gapItems(c: Ctx): Item[] {
     { action: 'Restore a few files from backup and record the result.', why: 'Untested backups often fail when needed.', ref: 'POL-07' },
     { action: 'Build the asset register: devices, software, cloud services.', why: 'Required by almost every framework and questionnaire.', ref: 'POL-13' },
     { action: 'Build the supplier register and collect security evidence from key suppliers.', why: 'Customers increasingly ask about your suppliers.', ref: 'POL-11' },
-    { action: 'Run security awareness training and collect signed acknowledgements of these policies.', why: 'Evidence that staff know the rules.', ref: 'POL-12' },
+    { action: 'Run security awareness training and collect signed acknowledgments of these policies.', why: 'Evidence that staff know the rules.', ref: 'POL-12' },
     { action: 'Print an incident contact sheet (IT support, insurer hotline, legal, key staff).', why: 'You may have no email during a ransomware attack.', ref: 'POL-08' },
     { action: 'Do a first risk assessment and write the top risks in a register.', why: 'Shows the policies were chosen for real risks.', ref: 'POL-01' },
   );

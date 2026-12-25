@@ -7,7 +7,7 @@ export interface HistoryRow {
   description: string;
 }
 
-/** The plain look of every free document. A logo and colours from an older saved file replace it. */
+/** The plain look of every free document. A logo and colors from an older saved file replace it. */
 export const PLAIN: SavedBranding = { logo: null, logoWidth: 0, logoHeight: 0, primaryColor: '#1F4E79', accentColor: '#DCE6F0', docFont: 'Arial' };
 
 export interface DocMeta {
@@ -47,7 +47,7 @@ export function spans(text: string): { text: string; bold: boolean }[] {
     .filter((s) => s.text.length > 0);
 }
 
-/** Pick dark or light text for a background colour. */
+/** Pick dark or light text for a background color. */
 export function inkOn(hex: string): string {
   const h = hex.replace('#', '');
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);

@@ -41,7 +41,7 @@ export function training(c: Ctx): PolicyDoc {
     title: 'Security Awareness Training Policy',
     blocks: [
       h('Purpose'),
-      p('People are both the most common target of attacks and the best defence against them. This policy makes sure everyone knows how to work securely.'),
+      p('People are both the most common target of attacks and the best defense against them. This policy makes sure everyone knows how to work securely.'),
       ...scope(c),
       h('Requirements'),
       ul(
@@ -54,17 +54,17 @@ export function training(c: Ctx): PolicyDoc {
       ),
       h('Topics covered'),
       ul(
-        'Recognising phishing, phone scams and payment fraud.',
+        'Recognizing phishing, phone scams and payment fraud.',
         'Passwords, password managers and MFA.',
         'Handling Confidential information, and the classification levels.',
         'Safe remote working and device security.',
         'How and when to report an incident.',
         c.health ? 'HIPAA privacy and security basics for anyone who handles protected health information.' : false,
-        c.personal ? 'Data protection basics, including recognising requests from people about their data.' : false,
+        c.personal ? 'Data protection basics, including recognizing requests from people about their data.' : false,
         c.cards ? 'Spotting tampering with card terminals and never handling card numbers outside the payment system.' : false,
       ),
       h('Records'),
-      p(t`${c.owner} keeps a record of who completed which training and when, and each person’s signed acknowledgement of the policies. Records are kept for the length of employment plus six years.`),
+      p(t`${c.owner} keeps a record of who completed which training and when, and each person’s signed acknowledgment of the policies. Records are kept for the length of employment plus six years.`),
       ...enforcement(c),
       ...review(c),
     ],
@@ -84,7 +84,7 @@ export function assets(c: Ctx): PolicyDoc {
       p(t`${c.owner} keeps an asset register that lists:`),
       ul(
         'Hardware: laptops, desktops, phones, tablets, servers, routers, firewalls and printers, with make, model, serial number, user, location and encryption status.',
-        'Software and cloud services: name, purpose, owner, number of licences, and whether it is still supported by its maker.',
+        'Software and cloud services: name, purpose, owner, number of licenses, and whether it is still supported by its maker.',
         'Key information: where Confidential information is kept and who owns it.',
         'Personal devices that are allowed to access company systems.',
       ),
@@ -110,7 +110,7 @@ export function retention(c: Ctx): PolicyDoc {
     ['Backups', t`${count(num(c.a.backupRetentionDays, 30, 1), 'days', false)}${num(c.a.backupMonthlyMonths, 12, 0) > 0 ? t`, with monthly copies for ${span(num(c.a.backupMonthlyMonths, 12, 0))}` : ''}`],
   ];
   if (c.health) rows.push(['HIPAA documentation (policies, risk analyses, BAAs)', '6 years from creation or last effective date']);
-  if (c.cards) rows.push(['Payment card data', 'Never stored after authorisation']);
+  if (c.cards) rows.push(['Payment card data', 'Never stored after authorization']);
   return {
     id: 'retention',
     code: 'POL-14',
@@ -194,7 +194,7 @@ export function physical(c: Ctx): PolicyDoc {
     title: 'Physical Security Policy',
     blocks: [
       h('Purpose'),
-      p('This policy protects our premises, equipment and paper records from unauthorised access, theft and damage.'),
+      p('This policy protects our premises, equipment and paper records from unauthorized access, theft and damage.'),
       ...scope(c, 'It covers our offices and any location where company equipment or Confidential paper records are kept.'),
       h('Controls'),
       ul(

@@ -16,11 +16,11 @@ const GROUPS: { title: string; options: [id: string, label: string][] }[] = [
     ],
   },
   {
-    title: msg('Colour'),
+    title: msg('Color'),
     options: [
       ['dark', msg('Dark mode')],
       ['contrast', msg('High contrast')],
-      ['grey', msg('Greyscale')],
+      ['grey', msg('Grayscale')],
     ],
   },
   {

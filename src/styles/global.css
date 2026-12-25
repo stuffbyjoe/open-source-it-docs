@@ -554,7 +554,7 @@ td.ledger__v {
 .grid > * {
   margin-bottom: 1.35rem;
 }
-/* Neighbours share three rows (label, answer, hint), so they line up however long the wording is. */
+/* Neighbors share three rows (label, answer, hint), so they line up however long the wording is. */
 .grid > .field:not(.field--wide) {
   grid-row: span 3;
   grid-template-rows: subgrid;

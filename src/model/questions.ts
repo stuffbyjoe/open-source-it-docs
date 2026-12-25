@@ -34,7 +34,7 @@ export const SECTIONS: Section[] = [
     nav: 'Business',
     intro: 'This goes on the cover of every policy.',
     fields: [
-      { key: 'companyName', label: 'Business name', type: 'text', required: true, placeholder: 'Harbour Lane Dental' },
+      { key: 'companyName', label: 'Business name', type: 'text', required: true, placeholder: 'Harbor Lane Dental' },
       { key: 'legalName', label: 'Registered legal name', help: 'Leave blank if it is the same as above.', type: 'text' },
       { key: 'address', label: 'Business address', type: 'textarea' },
       { key: 'website', label: 'Website', type: 'url', placeholder: 'https://' },
@@ -243,7 +243,7 @@ export const SECTIONS: Section[] = [
       { key: 'insurerName', label: 'Insurer', type: 'text', when: (a) => a.cyberInsurance },
       { key: 'insurerHotline', label: 'Insurer’s incident hotline', type: 'text', placeholder: 'Phone number', when: (a) => a.cyberInsurance },
       { key: 'incidentReviewDays', label: 'Review what happened after an incident within', type: 'number', unit: 'days', min: 1, max: 90 },
-      { key: 'exerciseMonths', label: 'Practise the incident and continuity plans every', type: 'number', unit: 'months', min: 1, max: 36 },
+      { key: 'exerciseMonths', label: 'Practice the incident and continuity plans every', type: 'number', unit: 'months', min: 1, max: 36 },
     ],
   },
   {

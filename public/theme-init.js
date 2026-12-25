@@ -1,4 +1,4 @@
-// Sets the colour theme before the page draws, so dark mode never flashes white.
+// Sets the color theme before the page draws, so dark mode never flashes white.
 // A saved choice wins; otherwise the device setting is followed.
 (function () {
   var saved = null;

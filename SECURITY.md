@@ -28,7 +28,7 @@ Out of scope:
 - denial of service, spam or social engineering
 - issues in third-party services such as Netlify, UniOne or Forward Email, which should be reported to the provider
 
-## Safe harbour
+## Safe harbor
 
 We will not take legal action against anyone who, in good faith, finds and reports a vulnerability under this policy, as long as they avoid privacy violations, data destruction and service disruption, only access data they need to demonstrate the issue, and give us reasonable time to fix it before disclosing it.
 

@@ -70,7 +70,7 @@ export function backup(c: Ctx): PolicyDoc {
     title: 'Backup and Recovery Policy',
     blocks: [
       h('Purpose'),
-      p('Backups are the last line of defence against ransomware, mistakes and hardware failure. This policy makes sure we have copies of what matters and that we can actually restore them.'),
+      p('Backups are the last line of defense against ransomware, mistakes and hardware failure. This policy makes sure we have copies of what matters and that we can actually restore them.'),
       ...scope(c, 'It covers business data stored in cloud services, on servers and on staff devices.'),
       h('What is backed up'),
       ul(
@@ -256,7 +256,7 @@ export function patching(c: Ctx): PolicyDoc {
       ),
       h('Finding vulnerabilities'),
       p(
-        t`${c.itParty} reviews security alerts from our main vendors and national cyber security agencies${c.us ? t(', including the CISA Known Exploited Vulnerabilities catalogue') : c.uk ? t(', including the NCSC') : ''}, and acts on anything that affects us. Where we have internet-facing systems, we scan them for vulnerabilities at least quarterly.`,
+        t`${c.itParty} reviews security alerts from our main vendors and national cyber security agencies${c.us ? t(', including the CISA Known Exploited Vulnerabilities catalog') : c.uk ? t(', including the NCSC') : ''}, and acts on anything that affects us. Where we have internet-facing systems, we scan them for vulnerabilities at least quarterly.`,
       ),
       ...enforcement(c),
       ...review(c),

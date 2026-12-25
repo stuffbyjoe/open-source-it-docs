@@ -16,7 +16,7 @@ export interface BundleInput {
   /** ISO date and time the set is made */
   issued: string;
   formats: { docx: boolean; pdf: boolean };
-  /** Logo, colours and font from an older saved file */
+  /** Logo, colors and font from an older saved file */
   branding?: Partial<SavedBranding>;
   /** Versions recorded in an older saved file */
   versions?: EarlierVersion[];
@@ -78,7 +78,7 @@ export async function buildBundle(input: BundleInput): Promise<{ blob: Uint8Arra
       input.formats.docx ? '- Word: editable copies of every document.' : null,
       input.formats.pdf ? '- PDF: every document, ready to share or print.' : null,
       '- Readiness Checklist: what needs to be true in practice before you rely on these policies.',
-      '- Policy Acknowledgement Log: have every member of staff sign it.',
+      '- Policy Acknowledgment Log: have every member of staff sign it.',
       input.progress
         ? `- ${input.progress.fileName}: your saved answers. To make a new set later, go to opensourceitdocs.com, click “Open saved progress” and choose this file. Keep it for yourself: it is not meant for customers or auditors.`
         : null,

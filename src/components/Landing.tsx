@@ -86,7 +86,7 @@ export function Landing({ onStart, onOpenFile, returning = false }: { onStart: (
           <ul className="plain">
             <li>{ui('13 to 16 policies, depending on your answers, covering passwords, devices, backups, incidents, suppliers, privacy and more, written in plain English.')}</li>
             <li>{ui('A readiness checklist of what has to be true in practice, raised from your own answers.')}</li>
-            <li>{ui('A staff acknowledgement log for everyone to sign.')}</li>
+            <li>{ui('A staff acknowledgment log for everyone to sign.')}</li>
             <li>{ui('A saved copy of your answers, so you can make a new set when something changes.')}</li>
           </ul>
         </div>

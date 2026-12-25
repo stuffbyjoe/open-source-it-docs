@@ -15,14 +15,14 @@ npm install
 npm run dev
 ```
 
-See the README for how the code is organised and how to add a question.
+See the README for how the code is organized and how to add a question.
 
 ## Good first contributions
 
 - Read one generated policy as if you were the business owner and suggest plainer wording.
-- Accessibility fixes: keyboard use, screen readers, colour contrast in light and dark mode.
+- Accessibility fixes: keyboard use, screen readers, color contrast in light and dark mode.
 
-Issues labelled `good first issue` are a good place to start.
+Issues labeled `good first issue` are a good place to start.
 
 ## Policy text: issues only for now
 

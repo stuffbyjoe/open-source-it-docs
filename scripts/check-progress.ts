@@ -42,12 +42,12 @@ const again = JSON.parse(serializeProgress(loadWorkspace(), loadEarlierVersions(
 
 assert.equal(again.workspace.answers.companyName, 'New Ltd');
 for (const k of ['hipaaRole', 'docLang', 'certificationsHeld'] as const) assert.equal(again.workspace.answers[k], old.workspace.answers[k], `${k} is kept`);
-assert.deepEqual(again.workspace.branding, old.workspace.branding, 'logo, colours and Word template are kept');
+assert.deepEqual(again.workspace.branding, old.workspace.branding, 'logo, colors and Word template are kept');
 assert.equal(again.workspace.selectedPack, 'hipaa');
 assert.deepEqual(again.versions, old.versions, 'version history is kept');
 assert.equal(again.workspace.answers.passwordMinLength, 14, 'new questions get their default');
 
-// The logo, colours and General history appear in the documents; other frameworks' history does not.
+// The logo, colors and General history appear in the documents; other frameworks' history does not.
 const pdfs: string[] = [];
 const res = await buildBundle({
   answers: ws.answers,

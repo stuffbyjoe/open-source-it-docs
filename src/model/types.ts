@@ -80,7 +80,7 @@ export interface Answers {
 }
 
 /**
- * Logo, colours and font from a file saved with an earlier version of the site.
+ * Logo, colors and font from a file saved with an earlier version of the site.
  * They still appear in documents, but there is no longer a way to add them here.
  */
 export interface SavedBranding {

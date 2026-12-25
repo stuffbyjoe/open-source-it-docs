@@ -18,7 +18,7 @@ It is aimed at the businesses MSPs and one-person IT departments look after: und
 
 One General policy set, in English, in a plain design.
 
-Files saved with an earlier version still open. A logo, colours and General version history already in the file still appear in the documents, and everything else in it is kept when the file is saved again (`npm run test:progress` checks this).
+Files saved with an earlier version still open. A logo, colors and General version history already in the file still appear in the documents, and everything else in it is kept when the file is saved again (`npm run test:progress` checks this).
 
 ## How your data is handled
 
@@ -39,7 +39,7 @@ The policy text is written and maintained by Joe Collins. It is based on the fra
 
 - 13 to 16 policies, depending on the answers: information security, acceptable use, access control, devices, remote work, data handling, backup, incident response, continuity, patching, suppliers, training, assets, retention, privacy, physical security
 - A readiness checklist, partly generated from the user's own answers
-- A staff acknowledgement log
+- A staff acknowledgment log
 - A progress file with the saved answers
 
 Each download is a complete, dated set that replaces the one before.
@@ -71,7 +71,7 @@ The repo deploys as-is: `netlify.toml` sets the build command, publish folder, N
    | Variable | What it does |
    | --- | --- |
    | `VITE_OPERATOR_NAME` | Who runs the site, named in the privacy notice, for example `Joe Collins, Bucharest, Romania`. |
-   | `VITE_AFFILIATE_1PASSWORD_URL`, `VITE_AFFILIATE_BITDEFENDER_URL` | Your affiliate links. Each is shown only beside the question it helps with, while that answer is blank, and in a labelled side-panel card. Leave empty to hide. |
+   | `VITE_AFFILIATE_1PASSWORD_URL`, `VITE_AFFILIATE_BITDEFENDER_URL` | Your affiliate links. Each is shown only beside the question it helps with, while that answer is blank, and in a labeled side-panel card. Leave empty to hide. |
    | `VITE_DONATE_URL` | Shows the donate links. |
    | `VITE_REPO_URL` | Links to this repo from the footer. |
    | `DEEPL_API_KEY` | Translates the site during the production build. Mark it secret and do not add a `VITE_` prefix, which would publish it. See [Languages](#languages). |
@@ -115,7 +115,7 @@ Affiliate links live in `src/lib/affiliates.ts`. Each one is tied to a question 
 
 The site shows no ads and loads no third-party scripts. The Content Security Policy in `public/_headers` only allows the site's own code, so adding any ad network or analytics script means changing the CSP, the Privacy and Security pages, and (for anything that sets cookies) adding a consent banner for EU and UK visitors.
 
-## How the code is organised
+## How the code is organized
 
 | Piece | Where |
 | --- | --- |
@@ -123,7 +123,7 @@ The site shows no ads and loads no third-party scripts. The Content Security Pol
 | Questions, defaults, which framework each belongs to | `src/model/questions.ts` |
 | Policy text, written as functions of the answers | `src/content/policies/` |
 | Which documents are in the set | `src/content/policySet.ts` |
-| Readiness checklist, acknowledgement log | `src/content/extras/` |
+| Readiness checklist, acknowledgment log | `src/content/extras/` |
 | Word, PDF and zip output | `src/generate/` |
 | Translation and accessibility settings | `src/i18n/`, `src/components/LanguageSwitcher.tsx`, `src/components/Readability.tsx` |
 | Saved answers (browser storage and progress files) | `src/lib/store.ts`, `src/lib/progressFile.ts` |
@@ -171,6 +171,6 @@ CI builds the site and generates the documents on each push and pull request, an
 - Have a lawyer review the policy text, particularly breach-notification wording in `ops.ts`, and the site's own privacy notice and terms (`src/components/PrivacyInfo.tsx`).
 - Open a few generated Word files in Microsoft Word.
 
-## Licences
+## Licenses
 
 Code: MIT, see `LICENSE`. Policy templates: CC BY 4.0, see `LICENSE-CONTENT`. The optional reading font is OpenDyslexic, under the SIL Open Font License. The templates are not legal advice.

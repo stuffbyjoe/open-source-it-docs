@@ -5,7 +5,7 @@ export function acknowledgementLog(c: Ctx, docs: PolicyDoc[]): PolicyDoc {
   return {
     id: 'acknowledgement',
     code: 'ACK',
-    title: 'Policy Acknowledgement Log',
+    title: 'Policy Acknowledgment Log',
     blocks: [
       h('Instructions'),
       p(`Every person covered by these policies signs this log when they join, and again whenever a new set is issued. Keep completed logs with the policies. Auditors and customer questionnaires often ask for this evidence.`),

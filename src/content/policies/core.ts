@@ -13,7 +13,7 @@ export function infosec(c: Ctx): PolicyDoc {
       ...scope(c, 'It covers all information we hold, in any format, and every device, account and service we use to handle it.'),
       h('Our commitment'),
       p(
-        t`${c.co} protects the confidentiality, integrity and availability of the information entrusted to us by customers, staff and partners. We do this in proportion to the risks we face and the size of our business, and we comply with ${c.privacyLaw}, our contracts, and any certification we hold or are working towards.`,
+        t`${c.co} protects the confidentiality, integrity and availability of the information entrusted to us by customers, staff and partners. We do this in proportion to the risks we face and the size of our business, and we comply with ${c.privacyLaw}, our contracts, and any certification we hold or are working toward.`,
       ),
       h('Security objectives'),
       ul(
@@ -89,7 +89,7 @@ export function aup(c: Ctx): PolicyDoc {
       p('When you leave, you must return all company devices, documents and access cards, and you must not keep copies of company information.'),
       ...enforcement(c),
       ...review(c),
-      h('Acknowledgement'),
+      h('Acknowledgment'),
       p(t`I have read and understood the ${c.co} Acceptable Use Policy and agree to follow it.`),
       p('Name: ______________________________    Signature: ______________________________    Date: ______________'),
     ],

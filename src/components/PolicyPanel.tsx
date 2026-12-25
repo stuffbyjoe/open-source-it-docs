@@ -70,7 +70,7 @@ export function PolicyPanel({ ws, lastIssued, earlierCount, busy, progress, erro
       {Boolean(ws.branding?.wordTemplate) && <p className="help">{ui('Word templates are not used on this site. Yours is kept in your progress file.')}</p>}
       {ownLook && (
         <p className="help">
-          {ui('Your documents still use the logo, colours and font you saved before.')}{' '}
+          {ui('Your documents still use the logo, colors and font you saved before.')}{' '}
           <button type="button" className="link" onClick={onPlainLook}>
             {ui('Use the plain design')}
           </button>
