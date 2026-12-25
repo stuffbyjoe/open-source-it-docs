@@ -1,0 +1,10 @@
+# Store text files with LF line endings in the repository, whatever the editor uses.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.docx binary
+*.dotx binary
+*.pdf binary

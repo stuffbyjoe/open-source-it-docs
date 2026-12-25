@@ -1,0 +1,63 @@
+# Netlify build settings for opensourceitdocs.com
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Test copies (the staging branch, previews) hide the reminder form. The reminder functions
+# also refuse to run there, because Netlify shares stored data between all copies of a site.
+[context.branch-deploy.environment]
+  VITE_REMINDERS = "off"
+[context.deploy-preview.environment]
+  VITE_REMINDERS = "off"
+
+# No catch-all redirect: the app only uses / (with #hash views) and the pre-built
+# templates page, so any other address gets dist/404.html with a real 404 status.
+
+# Security headers (Content-Security-Policy etc.) live in public/_headers.
+
+# Long cache for fingerprinted build files.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Framework pages from earlier versions of the site. 302 (temporary), so the addresses can be used again.
+[[redirects]]
+  from = "/iso-27001-policy-templates/*"
+  to = "/it-policy-templates/"
+  status = 302
+[[redirects]]
+  from = "/soc-2-policy-templates/*"
+  to = "/it-policy-templates/"
+  status = 302
+[[redirects]]
+  from = "/nist-csf-policy-templates/*"
+  to = "/it-policy-templates/"
+  status = 302
+[[redirects]]
+  from = "/hipaa-security-policy-templates/*"
+  to = "/it-policy-templates/"
+  status = 302
+[[redirects]]
+  from = "/cmmc-level-1-policy-templates/*"
+  to = "/it-policy-templates/"
+  status = 302
+[[redirects]]
+  from = "/pci-dss-policy-templates/*"
+  to = "/it-policy-templates/"
+  status = 302
+[[redirects]]
+  from = "/cyber-essentials-policy-templates/*"
+  to = "/it-policy-templates/"
+  status = 302
+[[redirects]]
+  from = "/nis2-policy-templates/*"
+  to = "/it-policy-templates/"
+  status = 302
+[[redirects]]
+  from = "/gdpr-policy-templates/*"
+  to = "/it-policy-templates/"
+  status = 302

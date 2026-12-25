@@ -1,0 +1,6 @@
+Contact: mailto:security@opensourceitdocs.com
+Expires: 2027-12-15T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://opensourceitdocs.com/.well-known/security.txt
+Policy: https://github.com/stuffbyjoe/open-source-it-docs/blob/main/SECURITY.md
+Acknowledgments: https://github.com/stuffbyjoe/open-source-it-docs/blob/main/SECURITY.md#thanks

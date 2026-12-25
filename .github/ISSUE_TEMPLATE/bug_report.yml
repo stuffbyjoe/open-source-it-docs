@@ -1,0 +1,19 @@
+name: Something is not working
+description: The site or a generated document does not do what it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "For security problems, email security@opensourceitdocs.com instead of opening an issue."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: e.g. Chrome on Windows 11

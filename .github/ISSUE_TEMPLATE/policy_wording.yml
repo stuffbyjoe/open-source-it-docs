@@ -1,0 +1,22 @@
+name: Policy wording
+description: Suggest a correction or improvement to a generated policy.
+labels: [content]
+body:
+  - type: input
+    id: document
+    attributes:
+      label: Which document?
+      placeholder: e.g. POL-07 Backup and Recovery Policy
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change, and why?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to the standard, regulator guidance or law that supports the change.
