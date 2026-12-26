@@ -8,7 +8,7 @@ import { gapReport } from './extras/gaps';
 import { acknowledgementLog } from './extras/acknowledgement';
 
 /** Bump when policy wording changes, so each document shows which template text it was built from. */
-export const TEMPLATE_VERSION = '2026.12.3';
+export const TEMPLATE_VERSION = '2026.12.4';
 
 export interface GeneratedSet {
   ctx: Ctx;

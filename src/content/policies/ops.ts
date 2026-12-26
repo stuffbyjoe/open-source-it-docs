@@ -122,7 +122,7 @@ export function incident(c: Ctx): PolicyDoc {
   const breachLaw: Text[] = [];
   if (c.eu || c.uk)
     breachLaw.push(
-      t`If personal data is involved, we must tell the ${c.uk ? t('Information Commissioner’s Office (ICO)') : t('relevant data protection supervisory authority')} within 72 hours of becoming aware of the breach unless it is unlikely to result in a risk to people. If the risk to people is high, we must also tell the people affected without undue delay.`,
+      t`If personal data is involved, we must tell the ${c.uk ? t('Information Commission (ICO)') : t('relevant data protection supervisory authority')} within 72 hours of becoming aware of the breach unless it is unlikely to result in a risk to people. If the risk to people is high, we must also tell the people affected without undue delay.`,
     );
   if (c.us)
     breachLaw.push(
