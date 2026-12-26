@@ -169,6 +169,8 @@ export function privacy(c: Ctx): PolicyDoc {
           : t`Depending on where they live, people may have legal rights to access, correct or delete their personal information, or to opt out of its sale or sharing. Requests are passed to ${c.owner} immediately and answered within the time the law requires.`,
       ),
       p(t`Requests are handled by ${c.reportTo}. We check the identity of the person asking before releasing any information.`),
+      // Data protection complaints: UK law since 19 June 2026.
+      ...when(c.uk, p('Anyone can complain to us about how we use their personal data, in any form. We acknowledge each complaint within 30 days, look into it without undue delay, keep the person informed and tell them the outcome. Our privacy notice and our replies to data requests tell people about this right.')),
       h('Sharing and transfers'),
       ul(
         'We share personal information only with suppliers and partners who need it and who have agreed to protect it (see the Supplier Security Policy).',
