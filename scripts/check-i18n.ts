@@ -1,12 +1,11 @@
 /**
  * Checks the site's translations without calling DeepL. It invents a language by swapping
- * letters, and fails if any shared list of site text was missed by scripts/i18n-strings.mjs,
+ * letters, and fails if any shared list of site text was missed by translation.config.json,
  * or if any of that language reaches the documents, which are always in English.
  *   npm run test:i18n
  */
-// @ts-expect-error plain JavaScript module
-import { collectStrings } from './i18n-strings.mjs';
-import { addCatalog, probe, tr, withLang } from '../src/i18n/core';
+import { collectStrings, readConfig } from 'site-translation/build';
+import { addCatalog, tr, withLang } from '../src/i18n/core';
 import { NOT_COVERED } from '../src/content/seo';
 import { FAQ, STEPS } from '../src/content/siteCopy';
 import { SECTIONS, defaultAnswers } from '../src/model/questions';
@@ -14,21 +13,20 @@ import { buildBundle } from '../src/generate/bundle';
 
 const CYR = 'абвгдежзийклмнопрстуфхцчшщ';
 const fake = (s: string) => s.replace(/(<\/?[a-z]+>|\{\d+\})|[a-z]/g, (c, keep) => keep ?? CYR[c.charCodeAt(0) - 97]);
-const strings: string[] = collectStrings().strings;
+const strings: string[] = collectStrings(readConfig()).strings;
 addCatalog('xx', Object.fromEntries(strings.map((s) => [s, fake(s)])));
 
 const problems = new Set<string>();
 
 // Words shown on the site from shared lists. Names that are the same in every language are allowed.
 const SAME = new Set(['Microsoft 365', 'Google Workspace', 'VPN']);
-probe.onLookup = (key, found) => {
-  if (!found && !SAME.has(key) && /\s/.test(key)) problems.add(`Not translated: ${key.slice(0, 160)}`);
+const look = (key: string) => {
+  if (tr(key) === key && !SAME.has(key) && /[a-z]{3}/.test(key)) problems.add(`Not translated: ${key.slice(0, 160)}`);
 };
 withLang('xx', () => {
-  for (const s of SECTIONS) [s.title, s.nav, s.intro, ...s.fields.flatMap((f) => [f.label, f.help ?? '', f.unit ?? '', ...(f.options ?? []).map((o) => o.label)])].forEach((x) => x && tr(x));
-  [...STEPS.flat(), ...FAQ.flat(), ...NOT_COVERED].forEach((x) => tr(x));
+  for (const s of SECTIONS) [s.title, s.nav, s.intro, ...s.fields.flatMap((f) => [f.label, f.help ?? '', f.unit ?? '', ...(f.options ?? []).map((o) => o.label)])].forEach((x) => x && look(x));
+  [...STEPS.flat(), ...FAQ.flat(), ...NOT_COVERED].forEach(look);
 });
-probe.onLookup = undefined;
 
 // The whole download, made while the site is in the invented language.
 const seen: string[] = [];

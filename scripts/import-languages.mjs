@@ -8,8 +8,7 @@
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { collectStrings } from './i18n-strings.mjs';
-import { merge } from './translate.mjs';
+import { collectStrings, merge, readConfig } from 'site-translation/build';
 
 const read = (path) => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {});
 const [from, ...only] = process.argv.slice(2);
@@ -18,8 +17,9 @@ if (!from) {
   process.exit(1);
 }
 
-const known = JSON.parse(readFileSync('src/i18n/languages.json', 'utf8')).map((l) => l.code);
-const { strings } = collectStrings();
+const config = readConfig();
+const known = config.languages.map((l) => l.code);
+const { strings } = collectStrings(config);
 for (const code of readdirSync(from).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))) {
   if (!known.includes(code) || (only.length && !only.includes(code))) continue;
   const path = `src/i18n/locales/${code}.json`;

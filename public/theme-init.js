@@ -1,21 +1,27 @@
-// Sets the color theme before the page draws, so dark mode never flashes white.
-// A saved choice wins; otherwise the device setting is followed.
+// Applies saved settings before the page draws, so dark mode never flashes white.
+// The accessibility menu saves them as "ositd" and "ositd.theme".
 (function () {
-  var saved = null;
+  var html = document.documentElement;
+  var saved = function (name) {
+    try {
+      return window.localStorage.getItem(name);
+    } catch (e) {
+      return null;
+    }
+  };
+  // Settings used to be saved as "ositd.read".
   try {
-    saved = window.localStorage.getItem('ositd.theme');
-  } catch (e) {}
-  var dark = saved ? saved === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-  // Other choices from the accessibility menu.
-  try {
-    var read = window.localStorage.getItem('ositd.read');
-    if (read) document.documentElement.setAttribute('data-read', read);
-  } catch (e) {}
-  // Someone who has already started goes straight to their workspace, so hide the pre-built start page.
-  try {
-    if (window.localStorage.getItem('ositd.started') === '1' && !/[?&]framework=/.test(location.search)) {
-      document.documentElement.setAttribute('data-started', '');
+    var old = saved('ositd.read');
+    if (old !== null) {
+      if (!saved('ositd')) window.localStorage.setItem('ositd', old);
+      window.localStorage.removeItem('ositd.read');
     }
   } catch (e) {}
+  var read = saved('ositd');
+  if (read) html.setAttribute('data-read', read);
+  // A saved choice wins; otherwise the device setting is followed.
+  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  html.setAttribute('data-theme', saved('ositd.theme') || (dark ? 'dark' : 'light'));
+  // Someone who has already started goes straight to their workspace, so hide the pre-built start page.
+  if (saved('ositd.started') === '1' && !/[?&]framework=/.test(location.search)) html.setAttribute('data-started', '');
 })();

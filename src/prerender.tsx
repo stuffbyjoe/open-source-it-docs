@@ -28,7 +28,7 @@ export interface PageOut {
 function Header({ home }: { home?: boolean }) {
   return (
     <header className="site">
-      <a className="wordmark" href="/" aria-label="Open Source IT Docs start page">
+      <a className="wordmark" data-no-highlight href="/" aria-label="Open Source IT Docs start page">
         <img className="logo-light" src="/brand/logo.svg" alt="Open Source IT Docs" width="281" height="64" />
         <img className="logo-dark" src="/brand/logo-white.svg" alt="Open Source IT Docs" width="281" height="64" />
       </a>
@@ -145,7 +145,7 @@ export function renderTemplates(): PageOut {
               <strong>Who needs it:</strong> {page.whoNeeds}
             </p>
             <p>
-              <a className="btn btn--primary" href="/?start=1">
+              <a className="btn btn--primary" data-no-highlight href="/?start=1">
                 Start my policies
               </a>
             </p>
@@ -230,7 +230,7 @@ export function renderNotFound(): PageOut {
             <h1>Page not found</h1>
             <p className="lede">There is nothing at this address. It may have moved, or the link may have a typo.</p>
             <p>
-              <a className="btn btn--primary" href="/">
+              <a className="btn btn--primary" data-no-highlight href="/">
                 Go to the start page
               </a>
             </p>

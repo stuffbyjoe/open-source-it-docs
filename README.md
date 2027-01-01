@@ -100,8 +100,9 @@ Search engines are asked not to list the copy. Yearly reminders are off there, b
 
 ### Languages
 
-English is the source. The site can be shown in other languages; the policies are in English only. `scripts/translate.mjs` sends the site's own wording to DeepL while the live site or the `staging` branch is being built, and saves the result with the site. What people type never goes to DeepL. While another language is chosen, a notice at the top of every page says the documents will be in English (`src/components/EnglishDocsNotice.tsx`).
+English is the source. The site can be shown in other languages; the policies are in English only. [site-translation](https://github.com/stuffbyjoe/site-translation) sends the site's own wording to DeepL while the live site or the `staging` branch is being built, and saves the result with the site. What people type never goes to DeepL. While another language is chosen, a notice at the top of every page says the documents will be in English (`src/components/EnglishDocsNotice.tsx`).
 
+- **Settings** are in `translation.config.json`. The DeepL key is only ever in this site's own Netlify settings.
 - **Choosing languages.** Edit `src/i18n/languages.json`. `on` shows a language to everyone, `preview` translates it but shows it only to people who open the site with `/?languages=preview`, and `off` skips it. A `from` date holds a language back until the first production build on or after that day. `/?languages=live` ends the preview.
 - **Adding a language.** Put finished translations in a folder as `<code>.json` and run `npm run import-languages -- <folder>`. It copies only the text this site uses and lists what is still missing. Then set the language to `on`. DeepL fills any gaps during the build.
 - **Cost.** A whole language takes roughly 22,000 characters if DeepL translates all of it, and DeepL's free plan allows 500,000 a month. Later builds reuse what the live site and staging have published and send only new or changed sentences, so going live does not pay for staging's translations again. Other branches and deploy previews never call DeepL. Don't put a password on staging: the build could not read its translations.
@@ -125,7 +126,9 @@ The site shows no ads and loads no third-party scripts. The Content Security Pol
 | Which documents are in the set | `src/content/policySet.ts` |
 | Readiness checklist, acknowledgment log | `src/content/extras/` |
 | Word, PDF and zip output | `src/generate/` |
-| Translation and accessibility settings | `src/i18n/`, `src/components/LanguageSwitcher.tsx`, `src/components/Readability.tsx` |
+| Translation | [site-translation](https://github.com/stuffbyjoe/site-translation), set up in `translation.config.json` and `src/i18n/` |
+| Accessibility settings | [accessibility-menu](https://github.com/stuffbyjoe/accessibility-menu) |
+| The two menus in the header | `src/components/HeaderMenus.tsx` |
 | Saved answers (browser storage and progress files) | `src/lib/store.ts`, `src/lib/progressFile.ts` |
 | Version history from files saved with an earlier version | `src/lib/earlierVersions.ts` |
 | Yearly reminder emails (Netlify Functions) | `netlify/functions/`, `netlify/lib/reminders.mts` |

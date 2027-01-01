@@ -7,8 +7,7 @@ import { HowItWorks } from './components/HowItWorks';
 import { SecurityInfo } from './components/SecurityInfo';
 import { PrivacyInfo } from './components/PrivacyInfo';
 import { EnglishDocsNotice } from './components/EnglishDocsNotice';
-import { LanguageSwitcher } from './components/LanguageSwitcher';
-import { Readability } from './components/Readability';
+import { LanguageSwitcher, Readability } from './components/HeaderMenus';
 import { readProgressFile } from './lib/progressFile';
 import { t, ui } from './i18n/core';
 import { Rich, useLang } from './i18n/react';
@@ -119,7 +118,7 @@ export default function App() {
         {ui('Skip to content')}
       </a>
       <header className="site">
-        <a className="wordmark" href="#start" onClick={showStart} aria-label={ui('Open Source IT Docs start page')}>
+        <a className="wordmark" data-no-highlight href="#start" onClick={showStart} aria-label={ui('Open Source IT Docs start page')}>
           <img className="logo-light" src="/brand/logo.svg" alt="Open Source IT Docs" width="281" height="64" />
           <img className="logo-dark" src="/brand/logo-white.svg" alt="Open Source IT Docs" width="281" height="64" />
         </a>

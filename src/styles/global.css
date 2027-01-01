@@ -1368,130 +1368,32 @@ a.btn {
   overflow: hidden;
 }
 
-/* ----------------------------------------------------------------- header menus: language and accessibility */
-.hmenu {
-  position: relative;
+/* ----------------------------------------------------------------- header menus: the language and accessibility menus in this site's colors */
+accessibility-menu {
+  --am-ink: var(--ink);
+  --am-soft: var(--ink-soft);
+  --am-paper: var(--sheet);
+  --am-line: var(--rule-strong);
+  --am-accent: var(--blue);
+  --am-radius: var(--radius);
 }
-.hmenu__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  min-width: 2.25rem;
-  height: 2.25rem;
-  padding: 0 0.55rem;
-  font: inherit;
-  font-weight: 700;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
+language-menu {
+  --lm-ink: var(--ink);
+  --lm-paper: var(--sheet);
+  --lm-line: var(--rule-strong);
+  --lm-accent: var(--blue);
+  --lm-error: var(--red);
+  --lm-radius: var(--radius);
 }
-.hmenu__btn:hover,
-.hmenu__btn[aria-expanded='true'] {
-  background: var(--sheet);
-}
-.hmenu__btn svg {
-  width: 0.8rem;
-  height: 0.8rem;
-}
-.hmenu .aa {
-  font-size: 1rem;
-  letter-spacing: -0.02em;
-}
-.hmenu__panel {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 0.4rem);
-  z-index: 20;
-  padding: 0.9rem 1rem;
-  background: var(--sheet);
-  color: var(--ink);
-  border: 1px solid var(--rule-strong);
-  border-top: 4px solid var(--blue);
-}
-.hmenu--read .hmenu__panel {
-  width: min(19rem, calc(100vw - 2rem));
-  display: grid;
-  gap: 0.9rem;
-  justify-items: start;
-}
-.hmenu .hmenu__panel[hidden] {
-  display: none;
-}
-.hmenu h2 {
-  font-size: var(--step-0);
-  font-weight: 800;
-}
-.hmenu fieldset {
-  border: 0;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.45rem;
-}
-.hmenu legend {
-  padding: 0;
-  margin-bottom: 0.4rem;
-  color: var(--ink-soft);
-}
-.langs {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  min-width: 9rem;
-}
-.langs button {
-  width: 100%;
-  padding: 0.45rem 0.3rem;
-  font: inherit;
-  text-align: left;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink);
-  cursor: pointer;
-}
-.langs li:last-child button {
-  border-bottom: 0;
-}
-.langs button:hover {
-  color: var(--blue);
-}
-.langs button[aria-current] {
-  font-weight: 800;
+:is(.am-button, .lm-button):not(:hover, [aria-expanded='true']) {
+  background: transparent !important;
 }
 
-@media (max-width: 640px) {
-  header.site {
-    position: relative;
-  }
-  .hmenu {
-    position: static;
-  }
-  .hmenu .hmenu__panel {
-    left: 1rem;
-    right: 1rem;
-    top: calc(100% - 0.4rem);
-    width: auto;
-  }
-}
-
-/* ----------------------------------------------------------------- Readability: chosen in the accessibility menu, set as words in data-read */
-:root[data-read~='large'] {
-  font-size: 118.75%;
-}
-:root[data-read~='spacing'] :is(p, li, dd, dt, label, legend, td, th, .help, textarea) {
+/* ----------------------------------------------------------------- Accessibility settings: what this site adds to accessibility-menu/settings.css */
+:root[data-read~='spacing'] .help {
   line-height: 1.9;
 }
-:root[data-read~='dyslexia'] {
-  --font: 'OpenDyslexic', 'Trebuchet MS', sans-serif;
-}
-:root[data-read~='dyslexia'] body {
-  word-spacing: 0.1em;
-}
-:root[data-read~='dyslexia'] :is(h1, h2, h3, .ledger__v) {
+:root[data-read~='dyslexia'] .ledger__v {
   letter-spacing: 0;
   line-height: 1.3;
 }
@@ -1523,23 +1425,10 @@ a.btn {
   --focus: #ffe14d;
   --on-blue: #000000;
 }
-:root[data-read~='grey'],
-:root[data-read~='grey'] dialog {
-  filter: grayscale(1);
-}
-:root[data-read~='links'] :is(a:not(.wordmark, .btn), .link) {
+:root[data-read~='links'] .link {
   text-decoration: underline;
   text-decoration-thickness: 3px;
+}
+:root[data-read~='links'] :is(a[href]:not([data-no-highlight]), .link) {
   background: color-mix(in srgb, var(--leaf) 35%, transparent);
-}
-:root[data-read~='focus'] :focus {
-  outline: 5px solid var(--focus);
-  outline-offset: 3px;
-}
-:root[data-read~='still'] *,
-:root[data-read~='still'] *::before,
-:root[data-read~='still'] *::after {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
 }

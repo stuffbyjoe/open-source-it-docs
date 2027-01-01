@@ -1,3 +1,5 @@
+import { msg } from '../i18n/core';
+
 export const SITE_URL = 'https://opensourceitdocs.com';
 
 export const HOME_TITLE = 'Free IT Policy Templates for Small Business | Open Source IT Docs';
@@ -19,6 +21,6 @@ export const TEMPLATES_PAGE = {
 
 /** Plain statements of what the set does not do. Shown on the site and in the download's Read me file. */
 export const NOT_COVERED: string[] = [
-  'It is not a certification, and it is not written for a named framework. If a customer has asked for ISO 27001, SOC 2, HIPAA, Cyber Essentials or similar, you will need more than this set.',
-  'It does not set anything up for you. A policy says what you do; the readiness checklist lists what has to be true in practice before you rely on it.',
+  msg('It is not a certification, and it is not written for a named framework. If a customer has asked for ISO 27001, SOC 2, HIPAA, Cyber Essentials or similar, you will need more than this set.'),
+  msg('It does not set anything up for you. A policy says what you do; the readiness checklist lists what has to be true in practice before you rely on it.'),
 ];

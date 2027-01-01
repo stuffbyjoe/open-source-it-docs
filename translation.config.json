@@ -1,0 +1,20 @@
+{
+  "site": "https://opensourceitdocs.com",
+  "context": "Interface and documents of a website that writes IT security policies for small businesses. Tone: clear, plain and professional.",
+  "languages": "src/i18n/languages.json",
+  "corrections": "src/i18n/locales",
+  "content": ["src/content/siteCopy.ts", "src/model/questions.ts"],
+  "exclude": [
+    "src/i18n",
+    "src/prerender.tsx",
+    "src/content/policies",
+    "src/content/extras",
+    "src/content/blocks.ts",
+    "src/content/policySet.ts",
+    "src/generate",
+    "src/lib/earlierVersions.ts"
+  ],
+  "skipProps": ["ref", "framework", "pack", "primaryColor", "accentColor", "docFont", "effectiveDate"],
+  "keep": ["Microsoft 365", "Google Workspace", "PDF"],
+  "terms": "^[A-Z][\\w ,&-]+ (?:Policy|Checklist|Log|Addendum)$"
+}

@@ -1,3 +1,4 @@
+import { msg } from '../i18n/core';
 import type { Answers } from './types';
 
 export type FieldType = 'text' | 'email' | 'url' | 'select' | 'check' | 'date' | 'textarea' | 'number' | 'yesno';
@@ -156,12 +157,12 @@ export const SECTIONS: Section[] = [
           { value: 'weekly', label: 'Every week' },
         ],
       },
-      { key: 'backupRetentionDays', label: 'How long are backups kept?', type: 'number', unit: 'days', min: 1, max: 3650 },
-      { key: 'backupMonthlyMonths', label: 'How long are monthly backup copies kept?', help: 'Enter 0 if you do not keep monthly copies.', type: 'number', unit: 'months', min: 0, max: 120 },
+      { key: 'backupRetentionDays', label: 'How long are backups kept?', type: 'number', unit: msg('days'), min: 1, max: 3650 },
+      { key: 'backupMonthlyMonths', label: 'How long are monthly backup copies kept?', help: 'Enter 0 if you do not keep monthly copies.', type: 'number', unit: msg('months'), min: 0, max: 120 },
       { key: 'backupOffsite', label: 'Is one copy kept off-site or in a separate cloud account?', type: 'yesno' },
       { key: 'backupImmutable', label: 'Is one copy protected from being deleted or changed?', help: 'Sometimes called immutable or offline backup. It is what saves you from ransomware.', type: 'yesno' },
-      { key: 'restoreTestMonths', label: 'Test restoring files every', type: 'number', unit: 'months', min: 1, max: 24 },
-      { key: 'rpoHours', label: 'Most recent work you could afford to lose', help: 'Your backups need to run at least this often.', type: 'number', unit: 'hours', min: 1, max: 720 },
+      { key: 'restoreTestMonths', label: 'Test restoring files every', type: 'number', unit: msg('months'), min: 1, max: 24 },
+      { key: 'rpoHours', label: 'Most recent work you could afford to lose', help: 'Your backups need to run at least this often.', type: 'number', unit: msg('hours'), min: 1, max: 720 },
       { key: 'rtoDays', label: 'Email and files must be working again within', type: 'number', unit: 'working days', min: 1, max: 30 },
     ],
   },
@@ -183,10 +184,10 @@ export const SECTIONS: Section[] = [
         ],
       },
       { key: 'passwordManager', label: 'Password manager you use', help: 'Leave blank if you do not use one yet. The policy will still require one.', type: 'text', placeholder: 'e.g. Bitwarden, 1Password' },
-      { key: 'passwordMinLength', label: 'Minimum password length', type: 'number', unit: 'characters', min: 8, max: 64 },
-      { key: 'screenLockMinutes', label: 'Screens lock automatically after', type: 'number', unit: 'minutes', min: 1, max: 60 },
+      { key: 'passwordMinLength', label: 'Minimum password length', type: 'number', unit: msg('characters'), min: 8, max: 64 },
+      { key: 'screenLockMinutes', label: 'Screens lock automatically after', type: 'number', unit: msg('minutes'), min: 1, max: 60 },
       { key: 'roleChangeDays', label: 'Remove access someone no longer needs within', help: 'After they change role.', type: 'number', unit: 'working days', min: 1, max: 30 },
-      { key: 'accessReviewMonths', label: 'Review who has access to what every', type: 'number', unit: 'months', min: 1, max: 24 },
+      { key: 'accessReviewMonths', label: 'Review who has access to what every', type: 'number', unit: msg('months'), min: 1, max: 24 },
     ],
   },
   {
@@ -218,7 +219,7 @@ export const SECTIONS: Section[] = [
       },
       { key: 'antiMalware', label: 'Anti-malware you use', type: 'text', placeholder: 'e.g. Microsoft Defender' },
       { key: 'deviceManagement', label: 'Device management tool', help: 'Lets you lock or wipe a lost laptop. Leave blank if you do not have one.', type: 'text', placeholder: 'e.g. Microsoft Intune' },
-      { key: 'lostDeviceHours', label: 'Staff must report a lost device within', type: 'number', unit: 'hours', min: 1, max: 72 },
+      { key: 'lostDeviceHours', label: 'Staff must report a lost device within', type: 'number', unit: msg('hours'), min: 1, max: 72 },
     ],
   },
   {
@@ -228,9 +229,9 @@ export const SECTIONS: Section[] = [
     intro: 'These go into your Patch and Vulnerability Management Policy.',
     fields: [
       { key: 'autoUpdates', label: 'Are automatic updates switched on?', type: 'yesno' },
-      { key: 'patchCriticalDays', label: 'Install critical security updates within', help: '14 days or fewer is a common requirement.', type: 'number', unit: 'days', min: 1, max: 90 },
-      { key: 'patchOtherDays', label: 'Install other security updates within', type: 'number', unit: 'days', min: 1, max: 180 },
-      { key: 'patchEmergencyHours', label: 'Install emergency fixes within', type: 'number', unit: 'hours', min: 1, max: 168 },
+      { key: 'patchCriticalDays', label: 'Install critical security updates within', help: '14 days or fewer is a common requirement.', type: 'number', unit: msg('days'), min: 1, max: 90 },
+      { key: 'patchOtherDays', label: 'Install other security updates within', type: 'number', unit: msg('days'), min: 1, max: 180 },
+      { key: 'patchEmergencyHours', label: 'Install emergency fixes within', type: 'number', unit: msg('hours'), min: 1, max: 168 },
     ],
   },
   {
@@ -242,8 +243,8 @@ export const SECTIONS: Section[] = [
       { key: 'cyberInsurance', label: 'Do you have cyber insurance?', type: 'yesno' },
       { key: 'insurerName', label: 'Insurer', type: 'text', when: (a) => a.cyberInsurance },
       { key: 'insurerHotline', label: 'Insurer’s incident hotline', type: 'text', placeholder: 'Phone number', when: (a) => a.cyberInsurance },
-      { key: 'incidentReviewDays', label: 'Review what happened after an incident within', type: 'number', unit: 'days', min: 1, max: 90 },
-      { key: 'exerciseMonths', label: 'Practice the incident and continuity plans every', type: 'number', unit: 'months', min: 1, max: 36 },
+      { key: 'incidentReviewDays', label: 'Review what happened after an incident within', type: 'number', unit: msg('days'), min: 1, max: 90 },
+      { key: 'exerciseMonths', label: 'Practice the incident and continuity plans every', type: 'number', unit: msg('months'), min: 1, max: 36 },
     ],
   },
   {
@@ -254,7 +255,7 @@ export const SECTIONS: Section[] = [
     fields: [
       { key: 'trainingProvider', label: 'Training course or provider', help: 'Leave blank if you run your own.', type: 'text', placeholder: 'e.g. KnowBe4, NCSC Top Tips for Staff' },
       { key: 'newStarterTrainingDays', label: 'New starters complete training within', type: 'number', unit: 'working days', min: 1, max: 60 },
-      { key: 'trainingMonths', label: 'Refresher training every', type: 'number', unit: 'months', min: 1, max: 24 },
+      { key: 'trainingMonths', label: 'Refresher training every', type: 'number', unit: msg('months'), min: 1, max: 24 },
       { key: 'phishingSims', label: 'Do you run practice phishing emails?', type: 'yesno' },
     ],
   },
@@ -264,12 +265,12 @@ export const SECTIONS: Section[] = [
     nav: 'Records',
     intro: 'These go into your Data Retention and Disposal Policy. Check the first three with your accountant or lawyer; requirements vary by country and industry.',
     fields: [
-      { key: 'accountingYears', label: 'Accounting and tax records are kept for', type: 'number', unit: 'years', min: 1, max: 30 },
-      { key: 'employeeYears', label: 'Employee records are kept after someone leaves for', type: 'number', unit: 'years', min: 1, max: 30 },
-      { key: 'customerYears', label: 'Customer contracts are kept after they end for', type: 'number', unit: 'years', min: 1, max: 30 },
-      { key: 'incidentYears', label: 'Incident records are kept for', type: 'number', unit: 'years', min: 1, max: 30 },
-      { key: 'logRetentionMonths', label: 'Security logs are kept for', type: 'number', unit: 'months', min: 1, max: 120 },
-      { key: 'supplierReviewMonths', label: 'Review key suppliers every', type: 'number', unit: 'months', min: 1, max: 36 },
+      { key: 'accountingYears', label: 'Accounting and tax records are kept for', type: 'number', unit: msg('years'), min: 1, max: 30 },
+      { key: 'employeeYears', label: 'Employee records are kept after someone leaves for', type: 'number', unit: msg('years'), min: 1, max: 30 },
+      { key: 'customerYears', label: 'Customer contracts are kept after they end for', type: 'number', unit: msg('years'), min: 1, max: 30 },
+      { key: 'incidentYears', label: 'Incident records are kept for', type: 'number', unit: msg('years'), min: 1, max: 30 },
+      { key: 'logRetentionMonths', label: 'Security logs are kept for', type: 'number', unit: msg('months'), min: 1, max: 120 },
+      { key: 'supplierReviewMonths', label: 'Review key suppliers every', type: 'number', unit: msg('months'), min: 1, max: 36 },
     ],
   },
   {

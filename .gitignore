@@ -27,8 +27,7 @@ npm-debug.log*
 Thumbs.db
 desktop.ini
 
-# Languages prepared by scripts/translate.mjs during the build
-src/i18n/built/
+# Languages prepared by site-translation during the build
 public/i18n/
 
 # Local drafts
